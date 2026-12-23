@@ -138,6 +138,19 @@
             </button>
 
 
+            <button id="btn-laporan" class="group relative w-full bg-white hover:bg-amber-50/80 border border-slate-200 hover:border-amber-300 rounded-2xl p-4 md:p-5 flex items-center gap-5 transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1">
+              <div class="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-amber-500/25 group-hover:scale-110 transition-transform duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+              </div>
+              <div class="flex-1 text-left">
+                <span id="btn-laporan-text" class="block text-slate-800 font-bold text-lg group-hover:text-amber-700 transition-colors">Laporan Akhir Perkuliahan</span>
+                <span class="block text-sm text-slate-400 font-medium">Pengisian laporan akhir perkuliahan</span>
+              </div>
+              <div class="hidden md:flex w-8 h-8 rounded-full bg-slate-50 items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </div>
+            </button>
+
             <button id="btn-monev" class="group relative w-full bg-white hover:bg-rose-50/80 border border-slate-200 hover:border-rose-300 rounded-2xl p-4 md:p-5 flex items-center gap-5 transition-all duration-300 hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1">
               <div class="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-lg shadow-rose-500/25 group-hover:scale-110 transition-transform duration-300">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16l4-4 3 3 5-7" /></svg>
@@ -190,6 +203,9 @@
       app_title: 'Rencana Pembelajaran Semester',
       button_one_text: 'Contoh & Kelengkapan RPS',
       button_one_url: 'https://drive.google.com/drive/folders/1EoXMGPes_A7x8VXIjjPlIkKX6pL1WPXL?usp=sharing',
+      laporan_text: 'Laporan Akhir Perkuliahan',
+      laporan_url: 'https://script.google.com/a/macros/uinsi.ac.id/s/AKfycbxTgLnJHgLha2KddkRU0KLoityxTEqd4RlPPfBrKERxG4Xs7QZP6LAHolcOG9KoTEHv/exec',
+
       monev_text: 'Monev',
       monev_url: '',
 
@@ -311,6 +327,7 @@
 
     // Event Listeners
     document.getElementById('btn-one').addEventListener('click', () => openURL(config.button_one_url, 'Contoh & Kelengkapan RPS'));
+    document.getElementById('btn-laporan').addEventListener('click', () => openURL(config.laporan_url, 'Laporan Akhir Perkuliahan'));
     document.getElementById('btn-monev').addEventListener('click', () => openURL(config.monev_url, 'Monev'));
     document.getElementById('btn-info').addEventListener('click', () => openURL(config.button_info_url, 'Informasi Tambahan'));
     document.getElementById('btn-semester-ganjil').addEventListener('click', () => {
@@ -330,6 +347,7 @@
       config = { ...defaultConfig, ...cfg };
       document.getElementById('app-title').innerHTML = config.app_title || defaultConfig.app_title;
       document.getElementById('btn-one-text').textContent = config.button_one_text || defaultConfig.button_one_text;
+      document.getElementById('btn-laporan-text').textContent = config.laporan_text || defaultConfig.laporan_text;
       document.getElementById('btn-monev-text').textContent = config.monev_text || defaultConfig.monev_text;
       document.getElementById('btn-info-text').textContent = config.button_info_text || defaultConfig.button_info_text;
       document.getElementById('btn-semester-ganjil-text').textContent = config.semester_ganjil_text || defaultConfig.semester_ganjil_text;

@@ -201,7 +201,7 @@
           <p class="mt-1.5 text-slate-800 font-bold text-base leading-snug">Ibu Idhafiyyah Anwar, ME</p>
           <p class="text-slate-500 font-medium text-sm">0822-5273-1900</p>
           <div class="mt-3 grid grid-cols-2 gap-2.5">
-            <a href="https://wa.me/6282252731900?text=Assalamu%27alaikum%20Ibu%20Idhafiyyah%2C%20saya%20ingin%20bertanya%20tentang%20RPS." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold py-3 active:scale-95 transition">
+            <a href="https://wa.me/6282252731900?text=Assalamu%27alaikum%20Ibu%20Idhafiyyah%2C%20saya%20ingin%20bertanya%20tentang%20RPS." target="_top" class="flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold py-3 active:scale-95 transition">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
               WhatsApp
             </a>
@@ -241,7 +241,6 @@
       monev_url: '',
 
       button_info_text: 'Informasi Tambahan',
-      button_info_url: '',
 
       semester_ganjil_text: 'Semester Ganjil 2026/2027',
       semester_ganjil_upload_url: 'https://forms.gle/HVzUS6MdvfNJb7FY7',
@@ -285,7 +284,7 @@
 
     function openURL(url, contextLabel = 'tautan') {
       if (url && url.trim()) {
-        window.open(url, '_blank', 'noopener,noreferrer');
+        window.open(url, '_top');
       } else {
         showModal(`
           <div class="p-8 text-center">
@@ -356,11 +355,40 @@
       });
     }
 
+    function showInfoMenu() {
+      const B = 'https://gkmfebi-uinsi.github.io/';
+      const links = [
+        ['Model Pembelajaran', 'Berpusat pada mahasiswa', 'MODEL-PEMBELAJARAN-YANG-BERPUSAT-PADA-MAHASISWA/'],
+        ['Jenis Asesmen', 'Ragam penilaian pembelajaran', 'ASESMEN/'],
+        ['CPL, CPMK & Sub-CPMK', 'Capaian pembelajaran', 'CPL-CPMK-DAN-SUB-CPMK/'],
+        ['Taksonomi Bloom', 'Tingkatan kemampuan belajar', 'TAKSONOMI-BLOOM/']
+      ];
+      const items = links.map(([title, desc, path], i) => `
+        <a href="${B}${path}" target="_top" class="group w-full border border-slate-200 hover:border-blue-300 hover:bg-blue-50/70 active:scale-[0.98] rounded-2xl p-3.5 flex items-center gap-3.5 text-left transition-all hover:shadow-md">
+          <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold flex items-center justify-center">${i + 1}</span>
+          <span class="flex-1 min-w-0">
+            <span class="block text-slate-800 font-bold text-[0.95rem] leading-snug">${title}</span>
+            <span class="block text-xs text-slate-500 font-medium mt-0.5">${desc}</span>
+          </span>
+          <span class="text-slate-400 text-xl" aria-hidden="true">›</span>
+        </a>`).join('');
+
+      showModal(`
+        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-6 text-white relative">
+          <button id="modal-close-info" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition text-2xl leading-none" aria-label="Tutup">×</button>
+          <p class="text-white/75 text-xs font-bold uppercase tracking-wider mb-1">RPS OBE</p>
+          <h3 class="text-xl md:text-2xl font-extrabold">Informasi Tambahan</h3>
+        </div>
+        <div class="p-4 md:p-6 space-y-3">${items}</div>
+      `);
+      document.getElementById('modal-close-info').addEventListener('click', hideModal);
+    }
+
     // Event Listeners
     document.getElementById('btn-one').addEventListener('click', () => openURL(config.button_one_url, 'Contoh & Kelengkapan RPS'));
     document.getElementById('btn-laporan').addEventListener('click', () => openURL(config.laporan_url, 'Laporan Akhir Perkuliahan'));
     document.getElementById('btn-monev').addEventListener('click', () => openURL(config.monev_url, 'Monev'));
-    document.getElementById('btn-info').addEventListener('click', () => openURL(config.button_info_url, 'Informasi Tambahan'));
+    document.getElementById('btn-info').addEventListener('click', showInfoMenu);
     document.getElementById('btn-semester-ganjil').addEventListener('click', () => {
       showSemesterMenu('semester_ganjil', config.semester_ganjil_text || defaultConfig.semester_ganjil_text, 'violet');
     });
